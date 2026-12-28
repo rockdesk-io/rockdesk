@@ -1,6 +1,8 @@
 # RockDesk（磐石远控）: remote desktop and remote control for people and AI agents
 
-RockDesk is remote desktop and remote-access software. Every machine gets a 9-digit ID; machines connect peer-to-peer where possible, end-to-end encrypted, and fall back to a relay when there is no direct path, so neither side needs a public IP, port forwarding or a VPN. AI agents such as Claude Code, Codex, Gemini CLI, DeepSeek Harness, Cursor and Trae can drive it too, through its `rds` command line or its MCP server.
+RockDesk is a cross-platform remote desktop and AI-agent control tool for Windows, macOS (including headless Mac mini), Linux servers, iOS, iPadOS, and Android, using a 9-digit ID for two-way control. Beyond viewing screens and controlling desktops from your phone or computer, RockDesk lets your AI Agent control this computer, or let an agent here control all your other machines. Connections are end-to-end encrypted (QUIC + TLS 1.3), peer-to-peer where possible with relay fallback (and one-tap Force Relay when overseas direct links are slow), so neither side needs a public IP, port forwarding, or a VPN.
+
+Unlike SSH (terminal only) or VNC/RDP (screen only), RockDesk combines remote desktop, cross-device persistent terminals, file transfer, folder mounting, port/serial/USB forwarding, and a skill/MCP interface for AI agents (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, DeepSeek Harness, Qwen Code, Doubao, WorkBuddy, Trae).
 
 中文说明：[README.zh.md](README.zh.md) · Website: <https://rockdesk.io> (China: <https://rockdesk.cn>)
 
@@ -30,7 +32,7 @@ In China, use rockdesk.cn instead of rockdesk.io in these links; it is faster th
 ## What it does
 
 - **Remote desktop:** AV1 between computers, hardware H.264 when a phone is being controlled, quality presets you can switch during a session.
-- **Terminal:** an interactive shell, or one command with its real exit code.
+- **Terminal:** multi-tab interactive shell, or run shell commands with real exit codes. Persistent sessions survive disconnects and are shared across trusted devices (including Android/iOS with a built-in control key bar and reliable soft keyboard in Claude Code, vim, and tmux).
 - **Files:** copy and sync, or mount a remote folder as a local one.
 - **Clipboard:** synced between machines, with a searchable history.
 - **Network:** TCP port forwarding, a VPN into the remote network (内网穿透), serial forwarding, USB forwarding between Linux and Windows in both directions, Wake-on-LAN.
@@ -38,7 +40,11 @@ In China, use rockdesk.cn instead of rockdesk.io in these links; it is faster th
 
 ## For AI agents
 
-The `rds` command line does everything the app does, so an agent can work on another computer by its ID: run commands, copy files, take screenshots, click and type, read the clipboard and forward ports.
+1. Download and install RockDesk on this computer and your other devices.
+2. On each controlled machine, open **Settings → Who can connect** and set a fixed password or key.
+3. Tell your AI Agent (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, DeepSeek Harness, Qwen Code, Doubao, WorkBuddy, Trae) to install the RockDesk skill or connect via MCP, then give it the 9-digit device ID.
+
+One agent can then run shell commands, transfer files, forward ports, mount folders, and operate desktop apps across every authorized machine as if they were local.
 
 - **Skill and plugins** (Claude Code, Codex, Gemini CLI, DeepSeek Harness, Trae, WorkBuddy and others): <https://github.com/rockdesk-io/rockdesk-skill>
 - **MCP server** (18 tools): `claude mcp add -s user rockdesk -- npx -y rockdesk-mcp`, or in any MCP client:

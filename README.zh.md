@@ -1,6 +1,8 @@
 # RockDesk（磐石远控）：人和 AI 都能用的远程桌面、远程控制
 
-RockDesk 是远程桌面和远程控制软件。每台设备一个 9 位 ID，能直连就点对点，打不通自动走中继，内容端到端加密，两台电脑都不需要公网 IP、不用开端口、不用配 VPN。Claude Code、Codex、Trae、DeepSeek Harness、WorkBuddy、Gemini CLI、Cursor 等 AI 工具也能直接用它操作另一台电脑：通过 `rds` 命令行，或者它自带的 MCP 服务。
+RockDesk（磐石远控）是面向多设备与 AI 智能体的跨平台远程桌面控制工具，支持 Windows、macOS（含 Mac mini）、Linux 服务器、iOS、iPadOS 和 Android，无公网 IP 也能通过 9 位 ID 双向控制。除了用手机或电脑看画面和操控桌面，RockDesk 支持让你的 AI Agent 操控这台电脑，或者让这台电脑上的 Agent 操控你的其他电脑。连接端到端加密（QUIC + TLS 1.3），能直连就点对点直连，远程海外直连慢时可一键开启强制中继。
+
+不同于只有终端的 SSH 或只有画面的 VNC/RDP，RockDesk 同时提供高清桌面、跨设备持久化终端、文件互传、目录挂载、端口/串口/USB 转发与 AI skill/MCP 接口，适配 Claude Code、Codex、Gemini CLI、豆包、WorkBuddy、DeepSeek Harness、千问 Qwen Code、Trae、Cursor、GitHub Copilot。
 
 English: [README.md](README.md) · 官网：<https://rockdesk.cn>（海外：<https://rockdesk.io>）
 
@@ -18,7 +20,7 @@ English: [README.md](README.md) · 官网：<https://rockdesk.cn>（海外：<ht
 | Linux x86_64（.deb：Ubuntu 20.04+、Debian 12+） | <https://rockdesk.cn/download/latest/linux-amd64> | [Releases](https://github.com/rockdesk-io/rockdesk/releases/latest) |
 | Linux arm64（.deb：Ubuntu 22.04+、Debian 12+，树莓派 64 位系统也行） | <https://rockdesk.cn/download/latest/linux-arm64> | [Releases](https://github.com/rockdesk-io/rockdesk/releases/latest) |
 | 安卓（64 位 ARM） | <https://rockdesk.cn/download/latest/android> | [Releases](https://github.com/rockdesk-io/rockdesk/releases/latest) |
-| iOS / iPadOS | App Store 搜「RockDesk Remote」（用来控制别的设备） | — |
+| iOS / iPadOS | App Store：[RockDesk](https://apps.apple.com/app/id6788146069)（用来控制别的设备） | — |
 | 网页版 | <https://rockdesk.cn/web/>，不用安装 | — |
 
 国内用 rockdesk.cn 的链接更快；海外把链接里的 rockdesk.cn 换成 rockdesk.io。每个 Release 都列了各个安装包的 SHA-256。
@@ -30,7 +32,7 @@ English: [README.md](README.md) · 官网：<https://rockdesk.cn>（海外：<ht
 ## 能做什么
 
 - **远程桌面：** 电脑之间用 AV1，控制手机时用硬件 H.264，画质档位连接中随时切换。
-- **终端：** 交互式 shell，或者跑一条命令拿到真实退出码。
+- **终端：** 多标签交互式 shell，或执行 shell 命令拿到真实退出码；断开后会话默认保留，同账号完全信任设备可跨平台查看并一键接回。手机端（Android / iOS）支持 Claude Code、vim、tmux 弹软键盘及底部控制键栏。
 - **文件：** 复制、同步，或者把远程目录挂成本地文件夹。
 - **剪贴板：** 多台设备之间同步，带可搜索的历史。
 - **网络：** TCP 端口转发、内网穿透、串口转发、Linux 和 Windows 之间双向 USB 转发、网络唤醒。
@@ -38,7 +40,11 @@ English: [README.md](README.md) · 官网：<https://rockdesk.cn>（海外：<ht
 
 ## 给 AI 用
 
-`rds` 命令行能做 App 能做的所有事，AI 按 ID 就能在另一台电脑上跑命令、传文件、截屏、点鼠标打字、读剪贴板、转发端口。
+1. 在这台电脑和你的其他设备上下载并安装 RockDesk。
+2. 在每台被控机器里打开「设置 → 谁能连我」，设好固定密码或密钥。
+3. 告诉你的 Agent（Claude Code、Codex、Gemini CLI、豆包、WorkBuddy、DeepSeek Harness、千问 Qwen Code、Trae、Cursor、GitHub Copilot 等）安装 RockDesk skill 或接入 MCP，并把 9 位设备 ID 给它。
+
+一个 Agent 就能像操作本地电脑一样，在所有授权机器上跑 shell 命令、传文件、端口映射、挂载目录和操作桌面应用。
 
 - **Skill 和插件**（Claude Code、Codex、Gemini CLI、DeepSeek Harness、Trae、WorkBuddy 等）：<https://github.com/rockdesk-io/rockdesk-skill>
 - **MCP 服务**（18 个工具）：`claude mcp add -s user rockdesk -- npx -y rockdesk-mcp`，或者在任何 MCP 客户端里加：
